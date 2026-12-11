@@ -1,0 +1,2902 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Справочник по администрированию Astra Linux и ALT Linux</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #0f172a;
+    color: #f1f5f9;
+    line-height: 1.5;
+    padding-bottom: 90px;
+  }
+  body.light-theme {
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  /* Header */
+  .header {
+    background-color: #1e293b;
+    border-bottom: 1px solid #334155;
+    padding: 16px 20px;
+    position: relative;
+    z-index: 100;
+  }
+  body.light-theme .header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .badge-code {
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: #94a3b8;
+  }
+  body.light-theme .brand-sub {
+    color: #64748b;
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+  }
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: #94a3b8;
+    pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    padding: 9px 34px 9px 36px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background-color: #0f172a;
+    color: #f1f5f9;
+    font-size: 14px;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: #3b82f6;
+  }
+  body.light-theme .search-input {
+    background-color: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #0f172a;
+  }
+  .clear-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 16px;
+    display: none;
+  }
+  .theme-btn {
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background-color: #0f172a;
+    color: #f1f5f9;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  body.light-theme .theme-btn {
+    background-color: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #0f172a;
+  }
+
+  /* Main Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+    padding-bottom: 4px;
+  }
+  button, .tab-btn, .filter-chip, .copy-btn, .fab-btn, .err-link-line {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(59, 130, 246, 0.25);
+  }
+  .tab-btn {
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background-color: #0f172a;
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  body.light-theme .tab-btn {
+    background-color: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #475569;
+  }
+  .tab-btn.active {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+  }
+  .tab-btn.tab-err.active {
+    background-color: #d97706;
+    border-color: #d97706;
+    color: #ffffff;
+  }
+  .tab-pill {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+
+  /* Container */
+  .container {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 20px;
+  }
+
+  @media (max-width: 640px) {
+    body {
+      padding-bottom: 100px;
+    }
+    .header {
+      padding: 10px 12px;
+    }
+    .header-top {
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge-code {
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+    .brand-title {
+      font-size: 14px;
+      line-height: 1.25;
+    }
+    .brand-sub {
+      font-size: 11px;
+    }
+    .controls {
+      width: 100%;
+      gap: 8px;
+    }
+    .search-wrap {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .search-input {
+      padding: 8px 30px 8px 32px;
+      font-size: 13px;
+    }
+    .theme-btn {
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+      padding-bottom: 0;
+    }
+    .tab-btn {
+      padding: 7px 8px;
+      font-size: 12px;
+      justify-content: space-between;
+      white-space: normal;
+      text-align: left;
+      min-height: 40px;
+    }
+    .tab-pill {
+      display: none;
+    }
+    .container {
+      margin: 12px auto;
+      padding: 0 12px;
+    }
+    .task-card {
+      padding: 12px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+    }
+    .task-title {
+      font-size: 14px;
+    }
+    pre.code-box {
+      padding: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .copy-btn {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .fab-group {
+      right: 12px;
+      bottom: 12px;
+      gap: 6px;
+    }
+    .fab-btn {
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+  }
+
+  /* Machine Filter Bar */
+  .machine-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 12px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+  }
+  .filter-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .filter-row-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-right: 4px;
+  }
+  body.light-theme .filter-row-label {
+    color: #64748b;
+  }
+  body.light-theme .machine-filters {
+    background-color: #ffffff;
+    border-color: #e2e8f0;
+  }
+  .filter-chip {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background-color: #0f172a;
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  body.light-theme .filter-chip {
+    background-color: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #334155;
+  }
+  .filter-chip.active {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+  }
+
+  /* Task / Section Card */
+  .task-card {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  body.light-theme .task-card {
+    background-color: #ffffff;
+    border-color: #e2e8f0;
+  }
+  .task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #334155;
+  }
+  body.light-theme .task-header {
+    border-bottom-color: #e2e8f0;
+  }
+  .task-title {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .task-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background-color: #334155;
+    color: #e2e8f0;
+    white-space: nowrap;
+  }
+  body.light-theme .task-badge {
+    background-color: #e2e8f0;
+    color: #1e293b;
+  }
+
+  /* Device Sub-block */
+  .device-block {
+    margin-bottom: 16px;
+  }
+  .device-block:last-child {
+    margin-bottom: 0;
+  }
+  .device-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .device-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .device-name {
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .os-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .os-astra {
+    background-color: rgba(59, 130, 246, 0.2);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.4);
+  }
+  .os-alt {
+    background-color: rgba(245, 158, 11, 0.2);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+  }
+  body.light-theme .os-astra {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+  }
+  body.light-theme .os-alt {
+    background-color: #fef3c7;
+    color: #b45309;
+  }
+
+  .copy-btn {
+    padding: 5px 12px;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    background-color: #0f172a;
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .copy-btn:hover {
+    border-color: #3b82f6;
+    color: #60a5fa;
+  }
+  .copy-btn.copied {
+    background-color: #059669;
+    border-color: #059669;
+    color: #ffffff;
+  }
+  body.light-theme .copy-btn {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+    color: #334155;
+  }
+
+  /* Code Box */
+  pre.code-box {
+    background-color: #090d16;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    font-family: "JetBrains Mono", Consolas, Monaco, "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #e2e8f0;
+    white-space: pre;
+  }
+  body.light-theme pre.code-box {
+    background-color: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #0f172a;
+  }
+
+  /* Clickable Error-Prone Line inside Code Box */
+  .err-link-line {
+    display: inline-block;
+    background-color: rgba(245, 158, 11, 0.14);
+    border-bottom: 1px dashed #f59e0b;
+    border-radius: 4px;
+    padding: 0 4px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+  .err-link-line:hover {
+    background-color: rgba(245, 158, 11, 0.28);
+  }
+  body.light-theme .err-link-line {
+    background-color: rgba(245, 158, 11, 0.22);
+    border-bottom-color: #d97706;
+  }
+  .err-hint-badge {
+    display: inline-block;
+    margin-left: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fbbf24;
+    background-color: rgba(245, 158, 11, 0.2);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    padding: 0 6px;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  body.light-theme .err-hint-badge {
+    color: #b45309;
+    background-color: #fef3c7;
+    border-color: #f59e0b;
+  }
+
+  /* Tokens */
+  .tok-comment { color: #64748b; font-style: italic; }
+  .tok-ip {
+    background-color: rgba(59, 130, 246, 0.18);
+    color: #93c5fd;
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+  body.light-theme .tok-ip {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+  }
+  .tok-key {
+    background-color: rgba(239, 68, 68, 0.18);
+    color: #fca5a5;
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+  body.light-theme .tok-key {
+    background-color: #fee2e2;
+    color: #b91c1c;
+  }
+  mark.search-hit {
+    background-color: #facc15;
+    color: #000000;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+
+  /* Note Callout */
+  .note-box {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-left: 3px solid #3b82f6;
+    background-color: rgba(59, 130, 246, 0.1);
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  body.light-theme .note-box {
+    background-color: #eff6ff;
+    color: #1e3a8a;
+  }
+
+  /* Table */
+  .ip-table-wrap {
+    overflow-x: auto;
+    margin-top: 10px;
+  }
+  table.ip-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.ip-table th, table.ip-table td {
+    border: 1px solid #334155;
+    padding: 8px 12px;
+    text-align: left;
+  }
+  table.ip-table th {
+    background-color: #0f172a;
+    font-weight: 700;
+  }
+  body.light-theme table.ip-table th, body.light-theme table.ip-table td {
+    border-color: #cbd5e1;
+  }
+  body.light-theme table.ip-table th {
+    background-color: #f1f5f9;
+  }
+
+  /* Error Tab Cards */
+  .err-card {
+    background-color: #1e293b;
+    border: 1px solid #475569;
+    border-left: 4px solid #f59e0b;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  body.light-theme .err-card {
+    background-color: #ffffff;
+    border-color: #cbd5e1;
+    border-left: 4px solid #d97706;
+  }
+  .err-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .err-card-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: #fbbf24;
+  }
+  body.light-theme .err-card-title {
+    color: #b45309;
+  }
+  .err-meta {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .err-row-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin: 8px 0 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .err-desc {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #e2e8f0;
+  }
+  body.light-theme .err-desc {
+    color: #1e293b;
+  }
+
+  /* Bottom Drawer (Slide-up Window for Clickable Error Lines) */
+  .bottom-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+    z-index: 300;
+    display: none;
+  }
+  .bottom-sheet-backdrop.open {
+    display: block;
+  }
+  .bottom-sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-width: 860px;
+    margin: 0 auto;
+    background-color: #1e293b;
+    border: 1px solid #475569;
+    border-bottom: none;
+    border-radius: 18px 18px 0 0;
+    padding: 20px;
+    z-index: 310;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
+    transform: translateY(105%);
+    transition: transform 0.22s ease-out;
+  }
+  body.light-theme .bottom-sheet {
+    background-color: #ffffff;
+    border-color: #cbd5e1;
+  }
+  .bottom-sheet.open {
+    transform: translateY(0);
+  }
+  .sheet-handle {
+    width: 40px;
+    height: 4px;
+    background-color: #475569;
+    border-radius: 999px;
+    margin: 0 auto 14px;
+  }
+  .sheet-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .sheet-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fbbf24;
+  }
+  body.light-theme .sheet-title {
+    color: #b45309;
+  }
+  .sheet-close {
+    background-color: #334155;
+    border: none;
+    color: #f1f5f9;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  body.light-theme .sheet-close {
+    background-color: #e2e8f0;
+    color: #0f172a;
+  }
+  .sheet-text {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: #e2e8f0;
+  }
+  body.light-theme .sheet-text {
+    color: #1e293b;
+  }
+
+  /* Floating TOC */
+  .fab-group {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 200;
+  }
+  .fab-btn {
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: none;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+  }
+  .toc-drawer {
+    position: fixed;
+    right: 20px;
+    bottom: 70px;
+    width: 310px;
+    max-width: calc(100vw - 40px);
+    max-height: 60vh;
+    overflow-y: auto;
+    background-color: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 14px;
+    padding: 14px;
+    z-index: 200;
+    display: none;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  }
+  body.light-theme .toc-drawer {
+    background-color: #ffffff;
+    border-color: #cbd5e1;
+  }
+  .toc-drawer.open { display: block; }
+  .toc-item {
+    display: block;
+    padding: 7px 10px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+  .toc-item:hover {
+    background-color: #334155;
+    color: #ffffff;
+  }
+  body.light-theme .toc-item {
+    color: #334155;
+  }
+  body.light-theme .toc-item:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+  }
+
+  .search-status {
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #94a3b8;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <div class="badge-code">09.02</div>
+        <div>
+          <div class="brand-title">Справочник: Сетевое и системное администрирование</div>
+          <div class="brand-sub">Astra Linux • ALT Linux • FRR • Samba DC • Docker • Ansible</div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Поиск: IP, команда, ошибка, узел...">
+          <button id="clearSearch" class="clear-btn" title="Очистить">×</button>
+        </div>
+        <button id="themeToggle" class="theme-btn">☀️ Светлая тема</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="mod1">Модуль 1 <span class="tab-pill">Сеть и базовая настройка</span></button>
+      <button class="tab-btn" data-tab="mod2">Модуль 2 <span class="tab-pill">AD, RAID, Docker, Ansible</span></button>
+      <button class="tab-btn" data-tab="machines">Общее окно: По машинам <span class="tab-pill">Все 7 узлов целиком</span></button>
+      <button class="tab-btn tab-err" data-tab="errors">Возможные ошибки <span class="tab-pill">Шпаргалка по фиксам</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="searchStatus" class="search-status"></div>
+  <div id="machineFilterBar" class="machine-filters" style="display:none;"></div>
+  <div id="contentArea"></div>
+</main>
+
+<!-- Bottom Sheet для подсказок при клике на строку -->
+<div id="sheetBackdrop" class="bottom-sheet-backdrop"></div>
+<div id="bottomSheet" class="bottom-sheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-top">
+    <div id="sheetTitle" class="sheet-title">Если возникает ошибка</div>
+    <button id="sheetCloseBtn" class="sheet-close" title="Закрыть">×</button>
+  </div>
+  <div id="sheetText" class="sheet-text"></div>
+  <div class="device-bar">
+    <span style="font-size:12px;font-weight:700;color:#94a3b8;">Команды для исправления:</span>
+    <button id="sheetCopyBtn" class="copy-btn">Копировать</button>
+  </div>
+  <pre id="sheetCode" class="code-box"></pre>
+</div>
+
+<div id="tocDrawer" class="toc-drawer"></div>
+<div class="fab-group">
+  <button id="scrollTopBtn" class="fab-btn" title="Наверх">↑</button>
+  <button id="tocToggleBtn" class="fab-btn">☰ Оглавление</button>
+</div>
+
+<script>
+// База возможных ошибок (используется и для кликабельных строк, и для вкладки «Возможные ошибки»)
+const ERROR_TIPS = {
+  "brfw-forward": {
+    module: "Модуль 1",
+    machine: "BR-FW (Astra Linux)",
+    triggerLine: "iptables -A FORWARD -i eth1 -o eth0 -j ACCEPT",
+    title: "BR-FW: Нет пинга и доступа из центрального офиса HQ к BR-SRV",
+    reason: "Если возникает ошибка (не проходит трафик из сетей HQ 192.168.1.0/27 или 192.168.2.0/28 до BR-SRV 192.168.3.2 после поднятия OSPF), то напишите это:",
+    fixCode: `iptables -A FORWARD -i eth0 -o eth1 -s 192.168.0.0/16 -j ACCEPT
+iptables-save > /root/iptables_rules`
+  },
+  "frr-perms": {
+    module: "Модуль 1",
+    machine: "HQ-RTR / BR-RTR / BR-FW (Astra Linux)",
+    triggerLine: "systemctl restart frr",
+    title: "FRR / vtysh: Ошибка записи конфигурации при выполнении do wr mem",
+    reason: "Если возникает ошибка сохранения конфига OSPF в vtysh (Failed to open /etc/frr/vtysh.conf или конфиг слетает после перезагрузки), то напишите это:",
+    fixCode: `touch /etc/frr/vtysh.conf
+chown -R frr:frrvty /etc/frr
+systemctl restart frr`
+  },
+  "astra-repo": {
+    module: "Модуль 1 / Модуль 2",
+    machine: "ISP / HQ-RTR / BR-RTR / BR-FW (Astra Linux)",
+    triggerLine: "deb [trusted=yes] https://archive.debian.org/debian buster main",
+    title: "Astra Linux: apt update не находит пакеты frr / chrony / isc-dhcp-server",
+    reason: "Если возникает ошибка при установке пакетов (на стенде нет доступа к archive.debian.org или ругается на подпись/репозиторий), проверьте локальный диск/зеркало площадки или выполните:",
+    fixCode: `apt-cdrom add
+apt update
+# Или проверьте доступность шлюза и DNS:
+ping -c 2 8.8.8.8`
+  },
+  "hqcli-sudo": {
+    module: "Модуль 2",
+    machine: "HQ-CLI (ALT Linux)",
+    triggerLine: "%hq ALL=(ALL) NOPASSWD: /bin/cat, /usr/bin/cat, /bin/grep, /usr/bin/grep, /usr/bin/id",
+    title: "HQ-CLI: Эксперт проверяет запрос пароля sudo или не срабатывает sudo id",
+    reason: "Если возникает ошибка (требуется ввод пароля при sudo согласно заданию без NOPASSWD, либо утилита id лежит в /bin/id), то напишите это:",
+    fixCode: `mcedit /etc/sudoers.d/hq
+  %hq ALL=(ALL) /bin/cat, /usr/bin/cat, /bin/grep, /usr/bin/grep, /bin/id, /usr/bin/id
+chmod 0440 /etc/sudoers.d/hq`
+  },
+  "hqcli-ad": {
+    module: "Модуль 2",
+    machine: "HQ-CLI (ALT Linux)",
+    triggerLine: "system-auth write ad au-team.irpo HQ-CLI Administrator 'P@ssw0rd'",
+    title: "HQ-CLI: Ошибка ввода в домен au-team.irpo (контроллер домена не найден)",
+    reason: "Если возникает ошибка при вводе HQ-CLI в домен (не резолвится SRV-запись контроллера домена BR-SRV), добавьте пересылку домена на HQ-SRV (192.168.1.2) и повторите ввод:",
+    fixCode: `# На HQ-SRV (192.168.1.2):
+echo "server=/au-team.irpo/192.168.3.2" >> /etc/dnsmasq.conf
+systemctl restart dnsmasq
+
+# Затем снова на HQ-CLI:
+system-auth write ad au-team.irpo HQ-CLI Administrator 'P@ssw0rd'`
+  },
+  "brsrv-ansible": {
+    module: "Модуль 2",
+    machine: "BR-SRV (ALT Linux)",
+    triggerLine: "hq-cli ansible_host=192.168.2.2 ansible_port=2027 ansible_user=sshuser",
+    title: "BR-SRV: Ansible не подключается к HQ-CLI (Connection refused на порту 2027)",
+    reason: "Если возникает ошибка подключения Ansible к HQ-CLI (так как в Модуле 1 порт 2027 ставился только на серверы, а на HQ-CLI остался 22), то исправьте порт на 22:",
+    fixCode: `ssh-copy-id sshuser@192.168.2.2
+mcedit /etc/ansible/hosts
+  hq-cli ansible_host=192.168.2.2 ansible_port=22 ansible_user=sshuser
+ansible all -m ping`
+  },
+  "timezone-city": {
+    module: "Модуль 1",
+    machine: "Все машины (кроме HQ-SW)",
+    triggerLine: "timedatectl set-timezone Europe/Moscow",
+    title: "Часовой пояс: Регион проведения экзамена отличается от Москвы",
+    reason: "Если экзамен проходит в другом часовом поясе (по заданию нужно указать пояс места проведения), найдите свой город и примените:",
+    fixCode: `timedatectl list-timezones | grep -i Russia
+timedatectl set-timezone Asia/Yekaterinburg`
+  }
+};
+
+const DATA = {
+  mod1: [
+    {
+      id: "m1-p1",
+      title: "Пункт 1–2. Базовая настройка, IP-адресация и NAT на ISP",
+      badge: "База • Сеть",
+      blocks: [
+        {
+          device: "ISP",
+          os: "Astra Linux",
+          code: `hostnamectl set-hostname isp.au-team.irpo; exec bash
+
+nano /etc/resolv.conf
+  nameserver 8.8.8.8
+  nameserver 192.168.1.2
+
+nano /etc/network/interfaces
+  auto eth0
+  iface eth0 inet dhcp
+
+  auto eth1
+  iface eth1 inet static
+    address 172.16.1.1/28
+
+  auto eth2
+  iface eth2 inet static
+    address 172.16.2.1/28
+
+systemctl restart networking
+ip a
+
+nano /etc/sysctl.conf
+  # Раскомментировать:
+  net.ipv4.ip_forward=1
+sysctl -p
+
+iptables -A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+iptables -A FORWARD -m conntrack --ctstate INVALID -j DROP
+iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+iptables-save > /root/iptables_rules
+
+crontab -e
+  @reboot /bin/systemctl restart networking
+  @reboot /sbin/iptables-restore < /root/iptables_rules`,
+          note: "eth0 смотрит в интернет (DHCP), eth1 — в сторону HQ-RTR (172.16.1.0/28), eth2 — в сторону BR-RTR (172.16.2.0/28)."
+        }
+      ],
+      table: [
+        ["Устройство", "IP-адрес", "Шлюз по умолчанию"],
+        ["HQ-RTR", "172.16.1.2/28 (WAN), 192.168.1.1/27 (VLAN 100), 192.168.2.1/28 (VLAN 200), 192.168.99.1/29 (VLAN 999), 10.10.10.1/30 (GRE)", "172.16.1.1"],
+        ["BR-RTR", "172.16.2.2/28 (WAN), 192.168.4.1/30 (FW-NET), 10.10.10.2/30 (GRE)", "172.16.2.1"],
+        ["BR-FW", "192.168.4.2/30 (FW-NET), 192.168.3.1/28 (BR-NET)", "192.168.4.1"],
+        ["HQ-SRV", "192.168.1.2/27", "192.168.1.1"],
+        ["HQ-CLI", "192.168.2.2/28 (DHCP)", "192.168.2.1"],
+        ["BR-SRV", "192.168.3.2/28", "192.168.3.1"]
+      ]
+    },
+    {
+      id: "m1-p2",
+      title: "Пункт 1, 4, 6, 8. Сеть, VLAN 100/200/999, GRE и NAT на HQ-RTR",
+      badge: "HQ-RTR",
+      blocks: [
+        {
+          device: "HQ-RTR",
+          os: "Astra Linux",
+          code: `hostnamectl set-hostname hq-rtr.au-team.irpo; exec bash
+
+nano /etc/resolv.conf
+  nameserver 8.8.8.8
+  nameserver 192.168.1.2
+
+nano /etc/network/interfaces
+  auto eth0
+  iface eth0 inet static
+    address 172.16.1.2/28
+    gateway 172.16.1.1
+
+  auto eth1.100
+  iface eth1.100 inet static
+    address 192.168.1.1/27
+    vlan_raw_device eth1
+
+  auto eth1.200
+  iface eth1.200 inet static
+    address 192.168.2.1/28
+    vlan_raw_device eth1
+
+  auto eth1.999
+  iface eth1.999 inet static
+    address 192.168.99.1/29
+    vlan_raw_device eth1
+
+  auto gre1
+  iface gre1 inet tunnel
+    address 10.10.10.1
+    netmask 255.255.255.252
+    mode gre
+    local 172.16.1.2
+    endpoint 172.16.2.2
+    ttl 255
+
+systemctl restart networking
+ip a
+
+nano /etc/sysctl.conf
+  net.ipv4.ip_forward=1
+sysctl -p
+
+iptables -A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+iptables -A FORWARD -m conntrack --ctstate INVALID -j DROP
+iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+iptables-save > /root/iptables_rules
+
+crontab -e
+  @reboot /bin/systemctl restart networking
+  @reboot /sbin/iptables-restore < /root/iptables_rules`
+        }
+      ]
+    },
+    {
+      id: "m1-p3",
+      title: "Пункт 1, 6, 8. Сеть, GRE и NAT на BR-RTR и межсетевом экране BR-FW",
+      badge: "BR-RTR • BR-FW",
+      blocks: [
+        {
+          device: "BR-RTR",
+          os: "Astra Linux",
+          code: `hostnamectl set-hostname br-rtr.au-team.irpo; exec bash
+
+nano /etc/resolv.conf
+  nameserver 8.8.8.8
+  nameserver 192.168.1.2
+
+nano /etc/network/interfaces
+  auto eth0
+  iface eth0 inet static
+    address 172.16.2.2/28
+    gateway 172.16.2.1
+
+  auto eth1
+  iface eth1 inet static
+    address 192.168.4.1/30
+
+  auto gre1
+  iface gre1 inet tunnel
+    address 10.10.10.2
+    netmask 255.255.255.252
+    mode gre
+    local 172.16.2.2
+    endpoint 172.16.1.2
+    ttl 255
+
+systemctl restart networking
+ip a
+
+nano /etc/sysctl.conf
+  net.ipv4.ip_forward=1
+sysctl -p
+
+iptables -A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+iptables -A FORWARD -m conntrack --ctstate INVALID -j DROP
+iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+iptables-save > /root/iptables_rules
+
+crontab -e
+  @reboot /bin/systemctl restart networking
+  @reboot /sbin/iptables-restore < /root/iptables_rules`
+        },
+        {
+          device: "BR-FW",
+          os: "Astra Linux",
+          tips: {
+            "iptables -A FORWARD -i eth1 -o eth0 -j ACCEPT": "brfw-forward"
+          },
+          code: `hostnamectl set-hostname br-fw.au-team.irpo; exec bash
+
+nano /etc/resolv.conf
+  nameserver 8.8.8.8
+  nameserver 192.168.1.2
+
+nano /etc/network/interfaces
+  auto eth0
+  iface eth0 inet static
+    address 192.168.4.2/30
+    gateway 192.168.4.1
+
+  auto eth1
+  iface eth1 inet static
+    address 192.168.3.1/28
+
+systemctl restart networking
+ip a
+
+nano /etc/sysctl.conf
+  net.ipv4.ip_forward=1
+sysctl -p
+
+# Базовая фильтрация трафика между BR-NET и FW-NET
+iptables -A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+iptables -A FORWARD -m conntrack --ctstate INVALID -j DROP
+iptables -A FORWARD -i eth1 -o eth0 -j ACCEPT
+iptables-save > /root/iptables_rules
+
+crontab -e
+  @reboot /bin/systemctl restart networking
+  @reboot /sbin/iptables-restore < /root/iptables_rules`,
+          note: "Нажмите на подсвеченную строку iptables выше, если после настройки OSPF не проходят пакеты из HQ в сторону BR-SRV."
+        }
+      ]
+    },
+    {
+      id: "m1-p4",
+      title: "Пункт 1, 3, 5. Настройка сети, пользователей и SSH (порт 2027) на серверах и клиенте",
+      badge: "SSH • Учётные записи",
+      blocks: [
+        {
+          device: "HQ-SRV",
+          os: "ALT Linux",
+          code: `hostnamectl set-hostname hq-srv.au-team.irpo; exec bash
+
+mcedit /etc/resolv.conf
+  nameserver 77.88.8.8
+  nameserver 192.168.1.2
+
+cd /etc/net/ifaces
+cp -r enp0s3/ enp0s3.100
+
+mcedit enp0s3.100/options
+  BOOTPROTO=static
+  TYPE=vlan
+  VID=100
+  HOST=enp0s3
+  CONFIG_IPV4=yes
+  DISABLED=no
+
+mcedit enp0s3.100/ipv4address
+  192.168.1.2/27
+
+mcedit enp0s3.100/ipv4route
+  default via 192.168.1.1
+
+systemctl restart network
+ip a
+
+export EDITOR=nano
+crontab -e
+  @reboot /bin/systemctl restart network
+
+useradd sshuser -u 2027 -m -s /bin/bash
+passwd sshuser
+  # Ввести: P@ssw0rd
+
+usermod -aG wheel sshuser
+mcedit /etc/sudoers
+  WHEEL_USERS ALL=(ALL:ALL) NOPASSWD:ALL
+
+apt-get update
+apt-get install openssh-server dnsmasq -y
+systemctl enable --now sshd
+
+mcedit /etc/openssh/sshd_config
+  Port 2027
+  MaxAuthTries 2
+  AllowUsers sshuser
+  PermitRootLogin no
+  Banner /root/banner
+
+mcedit /root/banner
+  Authorized access only
+
+systemctl restart sshd`
+        },
+        {
+          device: "BR-SRV",
+          os: "ALT Linux",
+          code: `hostnamectl set-hostname br-srv.au-team.irpo; exec bash
+
+mcedit /etc/resolv.conf
+  nameserver 77.88.8.8
+  nameserver 192.168.1.2
+
+cd /etc/net/ifaces
+mcedit enp0s3/options
+  BOOTPROTO=static
+  TYPE=eth
+  NM_CONTROLLED=no
+  DISABLED=no
+
+mcedit enp0s3/ipv4address
+  192.168.3.2/28
+
+mcedit enp0s3/ipv4route
+  default via 192.168.3.1
+
+systemctl restart network
+ip a
+
+export EDITOR=nano
+crontab -e
+  @reboot /bin/systemctl restart network
+
+useradd sshuser -u 2027 -m -s /bin/bash
+passwd sshuser
+  # Ввести: P@ssw0rd
+
+usermod -aG wheel sshuser
+mcedit /etc/sudoers
+  WHEEL_USERS ALL=(ALL:ALL) NOPASSWD:ALL
+
+apt-get update
+apt-get install openssh-server -y
+systemctl enable --now sshd
+
+mcedit /etc/openssh/sshd_config
+  Port 2027
+  MaxAuthTries 2
+  AllowUsers sshuser
+  PermitRootLogin no
+  Banner /root/banner
+
+mcedit /root/banner
+  Authorized access only
+
+systemctl restart sshd`
+        },
+        {
+          device: "HQ-CLI",
+          os: "ALT Linux",
+          code: `hostnamectl set-hostname hq-cli.au-team.irpo; exec bash
+
+cd /etc/net/ifaces
+cp -r enp0s3/ enp0s3.200
+
+mcedit enp0s3.200/options
+  BOOTPROTO=dhcp
+  TYPE=vlan
+  VID=200
+  HOST=enp0s3
+  DISABLED=no
+  CONFIG_IPV4=yes
+
+systemctl restart network
+ip a
+
+export EDITOR=mcedit
+crontab -e
+  @reboot /bin/systemctl restart network
+
+# Проверка подключения к HQ-SRV
+ssh sshuser@192.168.1.2 -p 2027`
+        }
+      ]
+    },
+    {
+      id: "m1-p7",
+      title: "Пункт 3, 7, 9. Пользователь net_admin, OSPF (MD5) и DHCP-сервер",
+      badge: "OSPF • DHCP",
+      blocks: [
+        {
+          device: "HQ-RTR",
+          os: "Astra Linux",
+          tips: {
+            "deb [trusted=yes] https://archive.debian.org/debian buster main": "astra-repo",
+            "systemctl restart frr": "frr-perms"
+          },
+          code: `useradd net_admin -m -s /bin/bash
+passwd net_admin
+  # Ввести: P@ssw0rd
+
+nano /etc/sudoers
+  net_admin ALL=(ALL:ALL) NOPASSWD: ALL
+
+nano /etc/apt/sources.list
+  #deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  deb [trusted=yes] https://archive.debian.org/debian buster main
+
+apt update
+apt install frr isc-dhcp-server -y
+
+nano /etc/frr/daemons
+  ospfd=yes
+systemctl restart frr
+
+vtysh
+  conf t
+  router ospf
+    network 10.10.10.0/30 area 0
+    network 192.168.1.0/27 area 0
+    network 192.168.2.0/28 area 0
+    network 192.168.99.0/29 area 0
+  exit
+  interface gre1
+    ip ospf authentication message-digest
+    ip ospf message-digest-key 1 md5 P@ssword
+  exit
+  do wr mem
+  quit
+
+nano /etc/dhcp/dhcpd.conf
+  subnet 192.168.2.0 netmask 255.255.255.240 {
+    range 192.168.2.2 192.168.2.14;
+    option domain-name-servers 192.168.1.2;
+    option domain-search "au-team.irpo";
+    option routers 192.168.2.1;
+  }
+
+nano /etc/default/isc-dhcp-server
+  DHCPDv4_CONF=/etc/dhcp/dhcpd.conf
+  DHCPDv4_PID=/var/run/dhcpd.pid
+  INTERFACESv4="eth1.200"
+
+systemctl enable --now isc-dhcp-server
+systemctl restart isc-dhcp-server
+
+nano /etc/apt/sources.list
+  deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  #deb [trusted=yes] https://archive.debian.org/debian buster main`
+        },
+        {
+          device: "BR-RTR",
+          os: "Astra Linux",
+          tips: {
+            "deb [trusted=yes] https://archive.debian.org/debian buster main": "astra-repo",
+            "systemctl restart frr": "frr-perms"
+          },
+          code: `useradd net_admin -m -s /bin/bash
+passwd net_admin
+  # Ввести: P@ssw0rd
+
+nano /etc/sudoers
+  net_admin ALL=(ALL:ALL) NOPASSWD: ALL
+
+nano /etc/apt/sources.list
+  #deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  deb [trusted=yes] https://archive.debian.org/debian buster main
+
+apt update
+apt install frr -y
+
+nano /etc/frr/daemons
+  ospfd=yes
+systemctl restart frr
+
+vtysh
+  conf t
+  router ospf
+
+    network 10.10.10.0/30 area 0
+    network 192.168.4.0/30 area 0
+  exit
+  interface gre1
+    ip ospf authentication message-digest
+    ip ospf message-digest-key 1 md5 P@ssword
+  exit
+  do wr mem
+  quit
+
+nano /etc/apt/sources.list
+  deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  #deb [trusted=yes] https://archive.debian.org/debian buster main`
+        },
+        {
+          device: "BR-FW",
+          os: "Astra Linux",
+          tips: {
+            "deb [trusted=yes] https://archive.debian.org/debian buster main": "astra-repo",
+            "systemctl restart frr": "frr-perms"
+          },
+          code: `nano /etc/apt/sources.list
+  #deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  deb [trusted=yes] https://archive.debian.org/debian buster main
+
+apt update
+apt install frr -y
+
+nano /etc/frr/daemons
+  ospfd=yes
+systemctl restart frr
+
+vtysh
+  conf t
+  router ospf
+    network 192.168.4.0/30 area 0
+    network 192.168.3.0/28 area 0
+  exit
+  do wr mem
+  quit
+
+nano /etc/apt/sources.list
+  deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  #deb [trusted=yes] https://archive.debian.org/debian buster main`
+        }
+      ]
+    },
+    {
+      id: "m1-p10",
+      title: "Пункт 10–11. DNS-сервер (dnsmasq) на HQ-SRV и часовой пояс на всех узлах",
+      badge: "DNS • Timezone",
+      blocks: [
+        {
+          device: "HQ-SRV",
+          os: "ALT Linux",
+          code: `mcedit /etc/dnsmasq.conf
+  interface=enp0s3.100
+  server=77.88.8.7
+  domain=au-team.irpo
+  listen-address=127.0.0.1,192.168.1.2
+  no-resolv
+  no-hosts
+
+  address=/docker.au-team.irpo/172.16.1.1
+  address=/web.au-team.irpo/172.16.2.1
+  address=/hq-rtr.au-team.irpo/192.168.1.1
+  address=/br-rtr.au-team.irpo/192.168.4.1
+  address=/br-fw.au-team.irpo/192.168.4.2
+  address=/hq-cli.au-team.irpo/192.168.2.2
+
+  address=/hq-srv.au-team.irpo/192.168.1.2
+  ptr-record=2.1.168.192.in-addr.arpa,hq-srv.au-team.irpo
+
+  address=/br-srv.au-team.irpo/192.168.3.2
+  ptr-record=2.3.168.192.in-addr.arpa,br-srv.au-team.irpo
+
+mcedit /etc/net/ifaces/enp0s3.100/resolv.conf
+  nameserver 127.0.0.1
+
+systemctl enable --now dnsmasq
+systemctl restart dnsmasq
+
+# Проверка
+ping -c 2 ya.ru
+nslookup hq-srv.au-team.irpo 127.0.0.1
+nslookup 192.168.3.2 127.0.0.1`
+        },
+        {
+          device: "Все машины (кроме HQ-SW)",
+          os: "Astra / ALT",
+          tips: {
+            "timedatectl set-timezone Europe/Moscow": "timezone-city"
+          },
+          code: `timedatectl set-timezone Europe/Moscow
+timedatectl status`
+        }
+      ]
+    }
+  ],
+  mod2: [
+    {
+      id: "m2-p1",
+      title: "Задание 1. Контроллер домена Samba DC (BR-SRV) и ввод HQ-CLI в домен",
+      badge: "Samba DC • Sudo",
+      blocks: [
+        {
+          device: "BR-SRV",
+          os: "ALT Linux",
+          code: `# Политика паролей: мин. 8 символов, блокировка после 5 попыток
+samba-tool domain passwordsettings set --min-pwd-length=8
+samba-tool domain passwordsettings set --account-lockout-threshold=5
+
+# Группа hq и 5 пользователей hquser1 - hquser5
+samba-tool group add hq
+for i in {1..5}; do
+  samba-tool user create hquser$i P@ssw0rd123
+  samba-tool group addmembers hq hquser$i
+done
+
+samba-tool group listmembers hq`
+        },
+        {
+          device: "HQ-CLI",
+          os: "ALT Linux",
+          tips: {
+            "system-auth write ad au-team.irpo HQ-CLI Administrator 'P@ssw0rd'": "hqcli-ad",
+            "%hq ALL=(ALL) NOPASSWD: /bin/cat, /usr/bin/cat, /bin/grep, /usr/bin/grep, /usr/bin/id": "hqcli-sudo"
+          },
+          code: `mcedit /etc/resolv.conf
+  nameserver 192.168.1.2
+  search au-team.irpo
+
+system-auth write ad au-team.irpo HQ-CLI Administrator 'P@ssw0rd'
+
+mcedit /etc/security/pam_winbind.conf
+  require_membership_of = hq
+
+mcedit /etc/sudoers.d/hq
+  %hq ALL=(ALL) NOPASSWD: /bin/cat, /usr/bin/cat, /bin/grep, /usr/bin/grep, /usr/bin/id
+chmod 0440 /etc/sudoers.d/hq`
+        }
+      ]
+    },
+    {
+      id: "m2-p2",
+      title: "Задание 2. Файловое хранилище RAID 0 (/dev/md0 -> /raid) на HQ-SRV",
+      badge: "RAID 0",
+      blocks: [
+        {
+          device: "HQ-SRV",
+          os: "ALT Linux",
+          code: `lsblk
+apt-get update && apt-get install mdadm -y
+
+mdadm --create --verbose /dev/md0 --level=0 --raid-devices=2 /dev/sdb /dev/sdc
+mdadm --detail --scan >> /etc/mdadm.conf
+
+parted -s /dev/md0 mklabel gpt mkpart primary ext4 0% 100%
+mkfs.ext4 /dev/md0p1
+
+mkdir -p /raid
+mcedit /etc/fstab
+  /dev/md0p1  /raid  ext4  defaults  0  0
+
+mount -a
+df -h /raid`
+        }
+      ]
+    },
+    {
+      id: "m2-p3",
+      title: "Задание 3. Сетевая файловая система NFS (/raid/nfs -> /mnt/nfs)",
+      badge: "NFS",
+      blocks: [
+        {
+          device: "HQ-SRV",
+          os: "ALT Linux",
+          code: `apt-get install nfs-server -y
+mkdir -p /raid/nfs
+chmod 777 /raid/nfs
+
+mcedit /etc/exports
+  /raid/nfs 192.168.2.0/28(rw,sync,no_subtree_check,no_root_squash)
+
+exportfs -ra
+systemctl enable --now nfs-server
+exportfs -v`
+        },
+        {
+          device: "HQ-CLI",
+          os: "ALT Linux",
+          code: `apt-get update && apt-get install nfs-utils -y
+mkdir -p /mnt/nfs
+
+mcedit /etc/fstab
+  192.168.1.2:/raid/nfs  /mnt/nfs  nfs  defaults,_netdev  0  0
+
+mount -a
+df -h /mnt/nfs
+touch /mnt/nfs/test_file`
+        }
+      ]
+    },
+    {
+      id: "m2-p4",
+      title: "Задание 4. Служба сетевого времени Chrony (ISP — стратум 5, клиенты)",
+      badge: "NTP • Chrony",
+      blocks: [
+        {
+          device: "ISP",
+          os: "Astra Linux",
+          tips: {
+            "deb [trusted=yes] https://archive.debian.org/debian buster main": "astra-repo"
+          },
+          code: `nano /etc/apt/sources.list
+  #deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  deb [trusted=yes] https://archive.debian.org/debian buster main
+
+apt update
+apt install chrony -y
+
+nano /etc/chrony/chrony.conf
+  pool pool.ntp.org iburst
+  allow 172.16.0.0/16
+  allow 192.168.0.0/16
+  allow 10.10.10.0/30
+  local stratum 5
+
+systemctl enable --now chrony
+systemctl restart chrony
+chronyc tracking
+
+nano /etc/apt/sources.list
+  deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  #deb [trusted=yes] https://archive.debian.org/debian buster main`
+        },
+        {
+          device: "BR-RTR",
+          os: "Astra Linux",
+          tips: {
+            "deb [trusted=yes] https://archive.debian.org/debian buster main": "astra-repo"
+          },
+          code: `nano /etc/apt/sources.list
+  #deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  deb [trusted=yes] https://archive.debian.org/debian buster main
+
+apt update
+apt install chrony -y
+
+nano /etc/chrony/chrony.conf
+  # Закомментировать pool и указать ISP:
+  server 172.16.2.1 iburst
+
+systemctl enable --now chrony
+systemctl restart chrony
+chronyc sources -v
+
+nano /etc/apt/sources.list
+  deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  #deb [trusted=yes] https://archive.debian.org/debian buster main`
+        },
+        {
+          device: "HQ-SRV / HQ-CLI / BR-SRV",
+          os: "ALT Linux",
+          code: `apt-get update && apt-get install chrony -y
+
+mcedit /etc/chrony.conf
+  # Закомментировать pool и указать ISP (172.16.1.1 для HQ, 172.16.2.1 для BR):
+  server 172.16.1.1 iburst
+
+systemctl enable --now chronyd
+systemctl restart chronyd
+chronyc sources -v`
+        }
+      ]
+    },
+    {
+      id: "m2-p5",
+      title: "Задание 5. Настройка Ansible на сервере BR-SRV",
+      badge: "Ansible",
+      blocks: [
+        {
+          device: "BR-SRV",
+          os: "ALT Linux",
+          tips: {
+            "hq-cli ansible_host=192.168.2.2 ansible_port=2027 ansible_user=sshuser": "brsrv-ansible"
+          },
+          code: `apt-get update && apt-get install ansible -y
+
+ssh-keygen -t rsa -b 2048 -N "" -f /root/.ssh/id_rsa
+ssh-copy-id -p 2027 sshuser@192.168.1.2
+ssh-copy-id -p 2027 sshuser@192.168.2.2
+ssh-copy-id net_admin@192.168.1.1
+ssh-copy-id net_admin@192.168.4.1
+
+mkdir -p /etc/ansible
+mcedit /etc/ansible/ansible.cfg
+  [defaults]
+  inventory = /etc/ansible/hosts
+  host_key_checking = False
+  interpreter_python = auto_silent
+
+mcedit /etc/ansible/hosts
+  [servers]
+  hq-srv ansible_host=192.168.1.2 ansible_port=2027 ansible_user=sshuser
+  hq-cli ansible_host=192.168.2.2 ansible_port=2027 ansible_user=sshuser
+
+  [routers]
+  hq-rtr ansible_host=192.168.1.1 ansible_port=22 ansible_user=net_admin
+  br-rtr ansible_host=192.168.4.1 ansible_port=22 ansible_user=net_admin
+
+ansible all -m ping`
+        }
+      ]
+    },
+    {
+      id: "m2-p6",
+      title: "Задание 6. Развертывание веб-приложения в Docker на BR-SRV",
+      badge: "Docker",
+      blocks: [
+        {
+          device: "BR-SRV",
+          os: "ALT Linux",
+          code: `mkdir -p /mnt/iso
+mount /dev/sr0 /mnt/iso
+
+apt-get update && apt-get install docker-engine docker-compose -y
+systemctl enable --now docker
+
+mkdir -p /opt/testapp
+cp /mnt/iso/docker/compose.yaml /opt/testapp/
+docker load -i /mnt/iso/docker/site_latest.tar
+docker load -i /mnt/iso/docker/mariadb_latest.tar
+
+cd /opt/testapp
+mcedit compose.yaml
+  # Проверить проброс порта: "8080:80" (или "8080:8080")
+
+docker-compose up -d
+docker ps
+curl -I http://127.0.0.1:8080`
+        }
+      ]
+    },
+    {
+      id: "m2-p7",
+      title: "Задание 7. Веб-приложение Apache + MariaDB на HQ-SRV",
+      badge: "Apache • MariaDB",
+      blocks: [
+        {
+          device: "HQ-SRV",
+          os: "ALT Linux",
+          code: `apt-get update && apt-get install apache2 apache2-mod_php8.1 php8.1-mysqli mariadb-server -y
+systemctl enable --now httpd2 mariadb
+
+mkdir -p /mnt/iso
+mount /dev/sr0 /mnt/iso
+cp /mnt/iso/web/index.php /var/www/html/
+cp /mnt/iso/web/logo.png /var/www/html/
+rm -f /var/www/html/index.html
+
+mysql -u root << 'EOF'
+CREATE DATABASE webdb;
+CREATE USER 'web'@'localhost' IDENTIFIED BY 'P@ssword';
+GRANT ALL PRIVILEGES ON webdb.* TO 'web'@'localhost';
+FLUSH PRIVILEGES;
+EOF
+
+mysql -u root webdb < /mnt/iso/web/dump.sql
+
+mcedit /var/www/html/index.php
+  # Проверить: $host='localhost'; $db='webdb'; $user='web'; $pass='P@ssword';
+
+systemctl restart httpd2
+curl -I http://127.0.0.1`
+        }
+      ]
+    },
+    {
+      id: "m2-p8",
+      title: "Задание 8. Статическая трансляция портов (DNAT) на HQ-RTR и BR-RTR",
+      badge: "DNAT • Порты 8080 / 2027",
+      blocks: [
+        {
+          device: "HQ-RTR",
+          os: "Astra Linux",
+          code: `iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 8080 -j DNAT --to-destination 192.168.1.2:80
+iptables -A FORWARD -p tcp -d 192.168.1.2 --dport 80 -j ACCEPT
+
+iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 2027 -j DNAT --to-destination 192.168.1.2:2027
+iptables -A FORWARD -p tcp -d 192.168.1.2 --dport 2027 -j ACCEPT
+
+iptables-save > /root/iptables_rules`
+        },
+        {
+          device: "BR-RTR",
+          os: "Astra Linux",
+          code: `iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 8080 -j DNAT --to-destination 192.168.3.2:8080
+iptables -A FORWARD -p tcp -d 192.168.3.2 --dport 8080 -j ACCEPT
+
+iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 2027 -j DNAT --to-destination 192.168.3.2:2027
+iptables -A FORWARD -p tcp -d 192.168.3.2 --dport 2027 -j ACCEPT
+
+iptables-save > /root/iptables_rules`
+        },
+        {
+          device: "BR-FW",
+          os: "Astra Linux",
+          code: `iptables -A FORWARD -i eth0 -o eth1 -p tcp -d 192.168.3.2 -m multiport --dports 8080,2027 -j ACCEPT
+iptables-save > /root/iptables_rules`
+        }
+      ]
+    },
+    {
+      id: "m2-p9",
+      title: "Задание 9. Установка Яндекс Браузера на HQ-CLI",
+      badge: "Яндекс Браузер",
+      blocks: [
+        {
+          device: "HQ-CLI",
+          os: "ALT Linux",
+          code: `apt-get update && apt-get install eepm -y
+epm play yandex-browser
+
+rpm -qa | grep yandex-browser`
+        }
+      ]
+    }
+  ],
+  machines: [
+    {
+      id: "mach-isp",
+      machine: "ISP",
+      os: "Astra Linux",
+      role: "Магистральный маршрутизатор • NAT • NTP-сервер (стратум 5)",
+      blocks: [
+        {
+          device: "ISP — Модуль 1 (Сеть, IP-адресация, NAT)",
+          os: "Astra Linux",
+          tips: {
+            "timedatectl set-timezone Europe/Moscow": "timezone-city"
+          },
+          code: `hostnamectl set-hostname isp.au-team.irpo; exec bash
+
+nano /etc/resolv.conf
+  nameserver 8.8.8.8
+  nameserver 192.168.1.2
+
+nano /etc/network/interfaces
+  auto eth0
+  iface eth0 inet dhcp
+
+  auto eth1
+  iface eth1 inet static
+    address 172.16.1.1/28
+
+  auto eth2
+  iface eth2 inet static
+    address 172.16.2.1/28
+
+systemctl restart networking
+ip a
+
+nano /etc/sysctl.conf
+  net.ipv4.ip_forward=1
+sysctl -p
+
+iptables -A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+iptables -A FORWARD -m conntrack --ctstate INVALID -j DROP
+iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+iptables-save > /root/iptables_rules
+
+crontab -e
+  @reboot /bin/systemctl restart networking
+  @reboot /sbin/iptables-restore < /root/iptables_rules
+
+timedatectl set-timezone Europe/Moscow`
+        },
+        {
+          device: "ISP — Модуль 2 (NTP-сервер Chrony)",
+          os: "Astra Linux",
+          tips: {
+            "deb [trusted=yes] https://archive.debian.org/debian buster main": "astra-repo"
+          },
+          code: `nano /etc/apt/sources.list
+  #deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  deb [trusted=yes] https://archive.debian.org/debian buster main
+
+apt update
+apt install chrony -y
+
+nano /etc/chrony/chrony.conf
+  pool pool.ntp.org iburst
+  allow 172.16.0.0/16
+  allow 192.168.0.0/16
+  allow 10.10.10.0/30
+  local stratum 5
+
+systemctl enable --now chrony
+systemctl restart chrony
+chronyc tracking
+
+nano /etc/apt/sources.list
+  deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  #deb [trusted=yes] https://archive.debian.org/debian buster main`
+        }
+      ]
+    },
+    {
+      id: "mach-hqrtr",
+      machine: "HQ-RTR",
+      os: "Astra Linux",
+      role: "Маршрутизатор центрального офиса • VLAN • GRE • OSPF • DHCP • DNAT",
+      blocks: [
+        {
+          device: "HQ-RTR — Модуль 1 (Сеть, VLAN, GRE, NAT, OSPF, DHCP)",
+          os: "Astra Linux",
+          tips: {
+            "deb [trusted=yes] https://archive.debian.org/debian buster main": "astra-repo",
+            "systemctl restart frr": "frr-perms",
+            "timedatectl set-timezone Europe/Moscow": "timezone-city"
+          },
+          code: `hostnamectl set-hostname hq-rtr.au-team.irpo; exec bash
+
+nano /etc/resolv.conf
+  nameserver 8.8.8.8
+  nameserver 192.168.1.2
+
+nano /etc/network/interfaces
+  auto eth0
+  iface eth0 inet static
+    address 172.16.1.2/28
+    gateway 172.16.1.1
+
+  auto eth1.100
+  iface eth1.100 inet static
+    address 192.168.1.1/27
+    vlan_raw_device eth1
+
+  auto eth1.200
+  iface eth1.200 inet static
+    address 192.168.2.1/28
+    vlan_raw_device eth1
+
+  auto eth1.999
+  iface eth1.999 inet static
+    address 192.168.99.1/29
+    vlan_raw_device eth1
+
+  auto gre1
+  iface gre1 inet tunnel
+    address 10.10.10.1
+    netmask 255.255.255.252
+    mode gre
+    local 172.16.1.2
+    endpoint 172.16.2.2
+    ttl 255
+
+systemctl restart networking
+ip a
+
+nano /etc/sysctl.conf
+  net.ipv4.ip_forward=1
+sysctl -p
+
+iptables -A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+iptables -A FORWARD -m conntrack --ctstate INVALID -j DROP
+iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+iptables-save > /root/iptables_rules
+
+crontab -e
+  @reboot /bin/systemctl restart networking
+  @reboot /sbin/iptables-restore < /root/iptables_rules
+
+useradd net_admin -m -s /bin/bash
+passwd net_admin
+  # Ввести: P@ssw0rd
+nano /etc/sudoers
+  net_admin ALL=(ALL:ALL) NOPASSWD: ALL
+
+nano /etc/apt/sources.list
+  #deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  deb [trusted=yes] https://archive.debian.org/debian buster main
+
+apt update
+apt install frr isc-dhcp-server -y
+
+nano /etc/frr/daemons
+  ospfd=yes
+systemctl restart frr
+
+vtysh
+  conf t
+  router ospf
+    network 10.10.10.0/30 area 0
+    network 192.168.1.0/27 area 0
+    network 192.168.2.0/28 area 0
+    network 192.168.99.0/29 area 0
+  exit
+  interface gre1
+    ip ospf authentication message-digest
+    ip ospf message-digest-key 1 md5 P@ssword
+  exit
+  do wr mem
+  quit
+
+nano /etc/dhcp/dhcpd.conf
+  subnet 192.168.2.0 netmask 255.255.255.240 {
+    range 192.168.2.2 192.168.2.14;
+    option domain-name-servers 192.168.1.2;
+    option domain-search "au-team.irpo";
+    option routers 192.168.2.1;
+  }
+
+nano /etc/default/isc-dhcp-server
+  DHCPDv4_CONF=/etc/dhcp/dhcpd.conf
+  DHCPDv4_PID=/var/run/dhcpd.pid
+  INTERFACESv4="eth1.200"
+
+systemctl enable --now isc-dhcp-server
+systemctl restart isc-dhcp-server
+
+nano /etc/apt/sources.list
+  deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  #deb [trusted=yes] https://archive.debian.org/debian buster main
+
+timedatectl set-timezone Europe/Moscow`
+        },
+        {
+          device: "HQ-RTR — Модуль 2 (DNAT портов 8080 и 2027 на HQ-SRV)",
+          os: "Astra Linux",
+          code: `iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 8080 -j DNAT --to-destination 192.168.1.2:80
+iptables -A FORWARD -p tcp -d 192.168.1.2 --dport 80 -j ACCEPT
+
+iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 2027 -j DNAT --to-destination 192.168.1.2:2027
+iptables -A FORWARD -p tcp -d 192.168.1.2 --dport 2027 -j ACCEPT
+
+iptables-save > /root/iptables_rules`
+        }
+      ]
+    },
+    {
+      id: "mach-brrtr",
+      machine: "BR-RTR",
+      os: "Astra Linux",
+      role: "Маршрутизатор филиала • GRE • OSPF • Chrony • DNAT",
+      blocks: [
+        {
+          device: "BR-RTR — Модуль 1 (Сеть, GRE, NAT, OSPF)",
+          os: "Astra Linux",
+          tips: {
+            "deb [trusted=yes] https://archive.debian.org/debian buster main": "astra-repo",
+            "systemctl restart frr": "frr-perms",
+            "timedatectl set-timezone Europe/Moscow": "timezone-city"
+          },
+          code: `hostnamectl set-hostname br-rtr.au-team.irpo; exec bash
+
+nano /etc/resolv.conf
+  nameserver 8.8.8.8
+  nameserver 192.168.1.2
+
+nano /etc/network/interfaces
+  auto eth0
+  iface eth0 inet static
+    address 172.16.2.2/28
+    gateway 172.16.2.1
+
+  auto eth1
+  iface eth1 inet static
+    address 192.168.4.1/30
+
+  auto gre1
+  iface gre1 inet tunnel
+    address 10.10.10.2
+    netmask 255.255.255.252
+    mode gre
+    local 172.16.2.2
+    endpoint 172.16.1.2
+    ttl 255
+
+systemctl restart networking
+ip a
+
+nano /etc/sysctl.conf
+  net.ipv4.ip_forward=1
+sysctl -p
+
+iptables -A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+iptables -A FORWARD -m conntrack --ctstate INVALID -j DROP
+iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+iptables-save > /root/iptables_rules
+
+crontab -e
+  @reboot /bin/systemctl restart networking
+  @reboot /sbin/iptables-restore < /root/iptables_rules
+
+useradd net_admin -m -s /bin/bash
+passwd net_admin
+  # Ввести: P@ssw0rd
+nano /etc/sudoers
+  net_admin ALL=(ALL:ALL) NOPASSWD: ALL
+
+nano /etc/apt/sources.list
+  #deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  deb [trusted=yes] https://archive.debian.org/debian buster main
+
+apt update
+apt install frr -y
+
+nano /etc/frr/daemons
+  ospfd=yes
+systemctl restart frr
+
+vtysh
+  conf t
+  router ospf
+
+    network 10.10.10.0/30 area 0
+    network 192.168.4.0/30 area 0
+  exit
+  interface gre1
+    ip ospf authentication message-digest
+    ip ospf message-digest-key 1 md5 P@ssword
+  exit
+  do wr mem
+  quit
+
+nano /etc/apt/sources.list
+  deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  #deb [trusted=yes] https://archive.debian.org/debian buster main
+
+timedatectl set-timezone Europe/Moscow`
+        },
+        {
+          device: "BR-RTR — Модуль 2 (Chrony + DNAT на BR-SRV)",
+          os: "Astra Linux",
+          tips: {
+            "deb [trusted=yes] https://archive.debian.org/debian buster main": "astra-repo"
+          },
+          code: `nano /etc/apt/sources.list
+  #deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  deb [trusted=yes] https://archive.debian.org/debian buster main
+
+apt update && apt install chrony -y
+nano /etc/chrony/chrony.conf
+  server 172.16.2.1 iburst
+systemctl enable --now chrony
+systemctl restart chrony
+
+nano /etc/apt/sources.list
+  deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  #deb [trusted=yes] https://archive.debian.org/debian buster main
+
+iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 8080 -j DNAT --to-destination 192.168.3.2:8080
+iptables -A FORWARD -p tcp -d 192.168.3.2 --dport 8080 -j ACCEPT
+
+iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 2027 -j DNAT --to-destination 192.168.3.2:2027
+iptables -A FORWARD -p tcp -d 192.168.3.2 --dport 2027 -j ACCEPT
+
+iptables-save > /root/iptables_rules`
+        }
+      ]
+    },
+    {
+      id: "mach-brfw",
+      machine: "BR-FW",
+      os: "Astra Linux",
+      role: "Межсетевой экран филиала • Фильтрация • OSPF",
+      blocks: [
+        {
+          device: "BR-FW — Модуль 1 (Сеть, фильтрация FORWARD, OSPF)",
+          os: "Astra Linux",
+          tips: {
+            "iptables -A FORWARD -i eth1 -o eth0 -j ACCEPT": "brfw-forward",
+            "deb [trusted=yes] https://archive.debian.org/debian buster main": "astra-repo",
+            "systemctl restart frr": "frr-perms",
+            "timedatectl set-timezone Europe/Moscow": "timezone-city"
+          },
+          code: `hostnamectl set-hostname br-fw.au-team.irpo; exec bash
+
+nano /etc/resolv.conf
+  nameserver 8.8.8.8
+  nameserver 192.168.1.2
+
+nano /etc/network/interfaces
+  auto eth0
+  iface eth0 inet static
+    address 192.168.4.2/30
+    gateway 192.168.4.1
+
+  auto eth1
+  iface eth1 inet static
+    address 192.168.3.1/28
+
+systemctl restart networking
+ip a
+
+nano /etc/sysctl.conf
+  net.ipv4.ip_forward=1
+sysctl -p
+
+iptables -A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+iptables -A FORWARD -m conntrack --ctstate INVALID -j DROP
+iptables -A FORWARD -i eth1 -o eth0 -j ACCEPT
+iptables-save > /root/iptables_rules
+
+crontab -e
+  @reboot /bin/systemctl restart networking
+  @reboot /sbin/iptables-restore < /root/iptables_rules
+
+nano /etc/apt/sources.list
+  #deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  deb [trusted=yes] https://archive.debian.org/debian buster main
+
+apt update
+apt install frr -y
+
+nano /etc/frr/daemons
+  ospfd=yes
+systemctl restart frr
+
+vtysh
+  conf t
+  router ospf
+    network 192.168.4.0/30 area 0
+    network 192.168.3.0/28 area 0
+  exit
+  do wr mem
+  quit
+
+nano /etc/apt/sources.list
+  deb https://dl.astralinux.ru/astra.stable/2.12_x86-64/repository/ orel main contrib non-free
+  #deb [trusted=yes] https://archive.debian.org/debian buster main
+
+timedatectl set-timezone Europe/Moscow`
+        },
+        {
+          device: "BR-FW — Модуль 2 (Транзит DNAT к BR-SRV)",
+          os: "Astra Linux",
+          code: `iptables -A FORWARD -i eth0 -o eth1 -p tcp -d 192.168.3.2 -m multiport --dports 8080,2027 -j ACCEPT
+iptables-save > /root/iptables_rules`
+        }
+      ]
+    },
+    {
+      id: "mach-brsrv",
+      machine: "BR-SRV",
+      os: "ALT Linux",
+      role: "Сервер филиала • SSH 2027 • Samba DC • Ansible • Docker",
+      blocks: [
+        {
+          device: "BR-SRV — Модуль 1 (Сеть, sshuser, SSH 2027)",
+          os: "ALT Linux",
+          tips: {
+            "timedatectl set-timezone Europe/Moscow": "timezone-city"
+          },
+          code: `hostnamectl set-hostname br-srv.au-team.irpo; exec bash
+
+mcedit /etc/resolv.conf
+  nameserver 77.88.8.8
+  nameserver 192.168.1.2
+
+cd /etc/net/ifaces
+mcedit enp0s3/options
+  BOOTPROTO=static
+  TYPE=eth
+  NM_CONTROLLED=no
+  DISABLED=no
+
+mcedit enp0s3/ipv4address
+  192.168.3.2/28
+
+mcedit enp0s3/ipv4route
+  default via 192.168.3.1
+
+systemctl restart network
+ip a
+
+export EDITOR=nano
+crontab -e
+  @reboot /bin/systemctl restart network
+
+useradd sshuser -u 2027 -m -s /bin/bash
+passwd sshuser
+  # Ввести: P@ssw0rd
+usermod -aG wheel sshuser
+mcedit /etc/sudoers
+  WHEEL_USERS ALL=(ALL:ALL) NOPASSWD:ALL
+
+apt-get update && apt-get install openssh-server -y
+systemctl enable --now sshd
+
+mcedit /etc/openssh/sshd_config
+  Port 2027
+  MaxAuthTries 2
+  AllowUsers sshuser
+  PermitRootLogin no
+  Banner /root/banner
+
+mcedit /root/banner
+  Authorized access only
+
+systemctl restart sshd
+timedatectl set-timezone Europe/Moscow`
+        },
+        {
+          device: "BR-SRV — Модуль 2 (Samba DC, Chrony, Ansible, Docker)",
+          os: "ALT Linux",
+          tips: {
+            "hq-cli ansible_host=192.168.2.2 ansible_port=2027 ansible_user=sshuser": "brsrv-ansible"
+          },
+          code: `# 1. Samba DC
+samba-tool domain passwordsettings set --min-pwd-length=8
+samba-tool domain passwordsettings set --account-lockout-threshold=5
+samba-tool group add hq
+for i in {1..5}; do
+  samba-tool user create hquser$i P@ssw0rd123
+  samba-tool group addmembers hq hquser$i
+done
+
+# 2. Chrony
+apt-get update && apt-get install chrony -y
+mcedit /etc/chrony.conf
+  server 172.16.2.1 iburst
+systemctl enable --now chronyd
+systemctl restart chronyd
+
+# 3. Ansible
+apt-get install ansible -y
+ssh-keygen -t rsa -b 2048 -N "" -f /root/.ssh/id_rsa
+ssh-copy-id -p 2027 sshuser@192.168.1.2
+ssh-copy-id -p 2027 sshuser@192.168.2.2
+ssh-copy-id net_admin@192.168.1.1
+ssh-copy-id net_admin@192.168.4.1
+
+mkdir -p /etc/ansible
+mcedit /etc/ansible/ansible.cfg
+  [defaults]
+  inventory = /etc/ansible/hosts
+  host_key_checking = False
+  interpreter_python = auto_silent
+
+mcedit /etc/ansible/hosts
+  [servers]
+  hq-srv ansible_host=192.168.1.2 ansible_port=2027 ansible_user=sshuser
+  hq-cli ansible_host=192.168.2.2 ansible_port=2027 ansible_user=sshuser
+
+  [routers]
+  hq-rtr ansible_host=192.168.1.1 ansible_port=22 ansible_user=net_admin
+  br-rtr ansible_host=192.168.4.1 ansible_port=22 ansible_user=net_admin
+
+ansible all -m ping
+
+# 4. Docker
+mkdir -p /mnt/iso && mount /dev/sr0 /mnt/iso
+apt-get install docker-engine docker-compose -y
+systemctl enable --now docker
+
+mkdir -p /opt/testapp
+cp /mnt/iso/docker/compose.yaml /opt/testapp/
+docker load -i /mnt/iso/docker/site_latest.tar
+docker load -i /mnt/iso/docker/mariadb_latest.tar
+
+cd /opt/testapp
+docker-compose up -d
+docker ps`
+        }
+      ]
+    },
+    {
+      id: "mach-hqsrv",
+      machine: "HQ-SRV",
+      os: "ALT Linux",
+      role: "Сервер центрального офиса • VLAN 100 • DNS • RAID 0 • NFS • Apache+MariaDB",
+      blocks: [
+        {
+          device: "HQ-SRV — Модуль 1 (VLAN 100, sshuser, SSH 2027, dnsmasq)",
+          os: "ALT Linux",
+          tips: {
+            "timedatectl set-timezone Europe/Moscow": "timezone-city"
+          },
+          code: `hostnamectl set-hostname hq-srv.au-team.irpo; exec bash
+
+mcedit /etc/resolv.conf
+  nameserver 77.88.8.8
+  nameserver 192.168.1.2
+
+cd /etc/net/ifaces
+cp -r enp0s3/ enp0s3.100
+
+mcedit enp0s3.100/options
+  BOOTPROTO=static
+  TYPE=vlan
+  VID=100
+  HOST=enp0s3
+  CONFIG_IPV4=yes
+  DISABLED=no
+
+mcedit enp0s3.100/ipv4address
+  192.168.1.2/27
+
+mcedit enp0s3.100/ipv4route
+  default via 192.168.1.1
+
+systemctl restart network
+ip a
+
+export EDITOR=nano
+crontab -e
+  @reboot /bin/systemctl restart network
+
+useradd sshuser -u 2027 -m -s /bin/bash
+passwd sshuser
+  # Ввести: P@ssw0rd
+usermod -aG wheel sshuser
+mcedit /etc/sudoers
+  WHEEL_USERS ALL=(ALL:ALL) NOPASSWD:ALL
+
+apt-get update && apt-get install openssh-server dnsmasq -y
+systemctl enable --now sshd
+
+mcedit /etc/openssh/sshd_config
+  Port 2027
+  MaxAuthTries 2
+  AllowUsers sshuser
+  PermitRootLogin no
+  Banner /root/banner
+
+mcedit /root/banner
+  Authorized access only
+systemctl restart sshd
+
+mcedit /etc/dnsmasq.conf
+  interface=enp0s3.100
+  server=77.88.8.7
+  domain=au-team.irpo
+  listen-address=127.0.0.1,192.168.1.2
+  no-resolv
+  no-hosts
+
+  address=/docker.au-team.irpo/172.16.1.1
+  address=/web.au-team.irpo/172.16.2.1
+  address=/hq-rtr.au-team.irpo/192.168.1.1
+  address=/br-rtr.au-team.irpo/192.168.4.1
+  address=/br-fw.au-team.irpo/192.168.4.2
+  address=/hq-cli.au-team.irpo/192.168.2.2
+
+  address=/hq-srv.au-team.irpo/192.168.1.2
+  ptr-record=2.1.168.192.in-addr.arpa,hq-srv.au-team.irpo
+
+  address=/br-srv.au-team.irpo/192.168.3.2
+  ptr-record=2.3.168.192.in-addr.arpa,br-srv.au-team.irpo
+
+mcedit /etc/net/ifaces/enp0s3.100/resolv.conf
+  nameserver 127.0.0.1
+
+systemctl enable --now dnsmasq
+systemctl restart dnsmasq
+timedatectl set-timezone Europe/Moscow`
+        },
+        {
+          device: "HQ-SRV — Модуль 2 (RAID 0, NFS, Chrony, Apache + MariaDB)",
+          os: "ALT Linux",
+          code: `# 1. RAID 0
+apt-get update && apt-get install mdadm -y
+mdadm --create --verbose /dev/md0 --level=0 --raid-devices=2 /dev/sdb /dev/sdc
+mdadm --detail --scan >> /etc/mdadm.conf
+parted -s /dev/md0 mklabel gpt mkpart primary ext4 0% 100%
+mkfs.ext4 /dev/md0p1
+mkdir -p /raid
+mcedit /etc/fstab
+  /dev/md0p1  /raid  ext4  defaults  0  0
+mount -a
+
+# 2. NFS
+apt-get install nfs-server -y
+mkdir -p /raid/nfs && chmod 777 /raid/nfs
+mcedit /etc/exports
+  /raid/nfs 192.168.2.0/28(rw,sync,no_subtree_check,no_root_squash)
+exportfs -ra
+systemctl enable --now nfs-server
+
+# 3. Chrony
+apt-get install chrony -y
+mcedit /etc/chrony.conf
+  server 172.16.1.1 iburst
+systemctl enable --now chronyd
+systemctl restart chronyd
+
+# 4. Apache + MariaDB
+apt-get install apache2 apache2-mod_php8.1 php8.1-mysqli mariadb-server -y
+systemctl enable --now httpd2 mariadb
+
+mkdir -p /mnt/iso && mount /dev/sr0 /mnt/iso
+cp /mnt/iso/web/index.php /var/www/html/
+cp /mnt/iso/web/logo.png /var/www/html/
+rm -f /var/www/html/index.html
+
+mysql -u root << 'EOF'
+CREATE DATABASE webdb;
+CREATE USER 'web'@'localhost' IDENTIFIED BY 'P@ssword';
+GRANT ALL PRIVILEGES ON webdb.* TO 'web'@'localhost';
+FLUSH PRIVILEGES;
+EOF
+
+mysql -u root webdb < /mnt/iso/web/dump.sql
+systemctl restart httpd2`
+        }
+      ]
+    },
+    {
+      id: "mach-hqcli",
+      machine: "HQ-CLI",
+      os: "ALT Linux",
+      role: "Клиентская рабочая станция • VLAN 200 (DHCP) • Домен AD • NFS • Яндекс Браузер",
+      blocks: [
+        {
+          device: "HQ-CLI — Модуль 1 (VLAN 200 DHCP)",
+          os: "ALT Linux",
+          tips: {
+            "timedatectl set-timezone Europe/Moscow": "timezone-city"
+          },
+          code: `hostnamectl set-hostname hq-cli.au-team.irpo; exec bash
+
+cd /etc/net/ifaces
+cp -r enp0s3/ enp0s3.200
+
+mcedit enp0s3.200/options
+  BOOTPROTO=dhcp
+  TYPE=vlan
+  VID=200
+  HOST=enp0s3
+  DISABLED=no
+  CONFIG_IPV4=yes
+
+systemctl restart network
+ip a
+
+export EDITOR=mcedit
+crontab -e
+  @reboot /bin/systemctl restart network
+
+timedatectl set-timezone Europe/Moscow`
+        },
+        {
+          device: "HQ-CLI — Модуль 2 (Домен Samba DC, sudo, NFS, Chrony, Яндекс Браузер)",
+          os: "ALT Linux",
+          tips: {
+            "system-auth write ad au-team.irpo HQ-CLI Administrator 'P@ssw0rd'": "hqcli-ad",
+            "%hq ALL=(ALL) NOPASSWD: /bin/cat, /usr/bin/cat, /bin/grep, /usr/bin/grep, /usr/bin/id": "hqcli-sudo"
+          },
+          code: `# 1. Ввод в домен и права группы hq
+mcedit /etc/resolv.conf
+  nameserver 192.168.1.2
+  search au-team.irpo
+
+system-auth write ad au-team.irpo HQ-CLI Administrator 'P@ssw0rd'
+
+mcedit /etc/security/pam_winbind.conf
+  require_membership_of = hq
+
+mcedit /etc/sudoers.d/hq
+  %hq ALL=(ALL) NOPASSWD: /bin/cat, /usr/bin/cat, /bin/grep, /usr/bin/grep, /usr/bin/id
+chmod 0440 /etc/sudoers.d/hq
+
+# 2. Автомонтирование NFS
+apt-get update && apt-get install nfs-utils -y
+mkdir -p /mnt/nfs
+mcedit /etc/fstab
+  192.168.1.2:/raid/nfs  /mnt/nfs  nfs  defaults,_netdev  0  0
+mount -a
+
+# 3. Chrony
+apt-get install chrony -y
+mcedit /etc/chrony.conf
+  server 172.16.1.1 iburst
+systemctl enable --now chronyd
+systemctl restart chronyd
+
+# 4. Яндекс Браузер
+apt-get install eepm -y
+epm play yandex-browser`
+        }
+      ]
+    }
+  ]
+};
+
+let activeTab = 'mod1';
+let activeMachineFilter = 'ALL';
+let activeModuleFilter = 'ALL';
+let searchQuery = '';
+
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function highlightQuery(escapedText, query) {
+  if (!query) return escapedText;
+  const rx = new RegExp('(' + escapeRegExp(escapeHtml(query)) + ')', 'gi');
+  return escapedText.replace(rx, '<mark class="search-hit">$1</mark>');
+}
+
+function tokenizeLine(line, query) {
+  const trimmed = line.trim();
+  if (trimmed.startsWith('#')) {
+    return '<span class="tok-comment">' + highlightQuery(escapeHtml(line), query) + '</span>';
+  }
+  const tokenRegex = /(\d{1,3}(?:\.\d{1,3}){3}(?:\/\d{1,2})?|P@ssw0rd123|P@ssw0rd|P@ssword|2027|8080)/g;
+  let result = '';
+  let lastIndex = 0;
+  let match;
+  while ((match = tokenRegex.exec(line)) !== null) {
+    if (match.index > lastIndex) {
+      result += highlightQuery(escapeHtml(line.slice(lastIndex, match.index)), query);
+    }
+    const tok = match[0];
+    const cls = /^\d+\.\d+/.test(tok) ? 'tok-ip' : 'tok-key';
+    result += '<span class="' + cls + '">' + highlightQuery(escapeHtml(tok), query) + '</span>';
+    lastIndex = tokenRegex.lastIndex;
+  }
+  if (lastIndex < line.length) {
+    result += highlightQuery(escapeHtml(line.slice(lastIndex)), query);
+  }
+  return result;
+}
+
+function formatCodeHtml(rawCode, query, tipsMap) {
+  const lines = rawCode.split('\n');
+  return lines.map(line => {
+    const trimmed = line.trim();
+    const tokenized = tokenizeLine(line, query);
+    if (tipsMap && tipsMap[trimmed]) {
+      const tipId = tipsMap[trimmed];
+      return '<span class="err-link-line" onclick="openErrorSheet(\'' + tipId + '\')" title="Нажмите, если возникнет ошибка">' +
+        tokenized + '<span class="err-hint-badge">⚡ если ошибка</span></span>';
+    }
+    return tokenized;
+  }).join('\n');
+}
+
+// Открытие нижнего выезжающего окна с решением
+function openErrorSheet(tipId) {
+  const tip = ERROR_TIPS[tipId];
+  if (!tip) return;
+  document.getElementById('sheetTitle').textContent = tip.title;
+  document.getElementById('sheetText').textContent = tip.reason;
+  document.getElementById('sheetCode').innerHTML = formatCodeHtml(tip.fixCode, '', null);
+  document.getElementById('sheetBackdrop').classList.add('open');
+  document.getElementById('bottomSheet').classList.add('open');
+}
+
+function closeErrorSheet() {
+  document.getElementById('sheetBackdrop').classList.remove('open');
+  document.getElementById('bottomSheet').classList.remove('open');
+}
+
+document.getElementById('sheetCloseBtn').addEventListener('click', closeErrorSheet);
+document.getElementById('sheetBackdrop').addEventListener('click', closeErrorSheet);
+document.getElementById('sheetCopyBtn').addEventListener('click', function() {
+  const text = document.getElementById('sheetCode').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = this.textContent;
+    this.textContent = '✓ Скопировано';
+    this.classList.add('copied');
+    setTimeout(() => {
+      this.textContent = orig;
+      this.classList.remove('copied');
+    }, 1500);
+  });
+});
+
+function renderErrorsTab(contentArea, tocDrawer, searchStatus) {
+  const allErrors = Object.entries(ERROR_TIPS).map(([id, err]) => ({ id, ...err }));
+  const filtered = searchQuery
+    ? allErrors.filter(e =>
+        e.title.toLowerCase().includes(searchQuery) ||
+        e.machine.toLowerCase().includes(searchQuery) ||
+        e.triggerLine.toLowerCase().includes(searchQuery) ||
+        e.reason.toLowerCase().includes(searchQuery) ||
+        e.fixCode.toLowerCase().includes(searchQuery)
+      )
+    : allErrors;
+
+  if (searchQuery) {
+    searchStatus.style.display = 'block';
+    searchStatus.textContent = 'Найдено возможных ошибок по запросу «' + searchQuery + '»: ' + filtered.length;
+  } else {
+    searchStatus.style.display = 'none';
+  }
+
+  filtered.forEach((err, idx) => {
+    const tocLink = document.createElement('a');
+    tocLink.className = 'toc-item';
+    tocLink.href = '#err-' + err.id;
+    tocLink.textContent = err.machine + ': ' + err.title.split(': ')[1];
+    tocLink.onclick = () => tocDrawer.classList.remove('open');
+    tocDrawer.appendChild(tocLink);
+
+    const card = document.createElement('div');
+    card.className = 'err-card';
+    card.id = 'err-' + err.id;
+
+    const fixBoxId = 'err-fix-' + idx;
+    card.innerHTML =
+      '<div class="err-card-head">' +
+        '<div class="err-card-title">' + highlightQuery(escapeHtml(err.title), searchQuery) + '</div>' +
+        '<div class="err-meta">' +
+          '<span class="task-badge">' + escapeHtml(err.module) + '</span>' +
+          '<span class="os-tag os-astra">' + highlightQuery(escapeHtml(err.machine), searchQuery) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="err-row-label">Строчка в конфигурации, где может быть проблема:</div>' +
+      '<pre class="code-box" style="margin-bottom:10px;">' + formatCodeHtml(err.triggerLine, searchQuery, null) + '</pre>' +
+      '<div class="err-desc">' + highlightQuery(escapeHtml(err.reason), searchQuery) + '</div>' +
+      '<div class="device-bar">' +
+        '<span class="err-row-label" style="margin:0;">Как исправить:</span>' +
+        '<button class="copy-btn" onclick="copyCode(\'' + fixBoxId + '\', this)">Копировать фикс</button>' +
+      '</div>' +
+      '<pre class="code-box" id="' + fixBoxId + '">' + formatCodeHtml(err.fixCode, searchQuery, null) + '</pre>';
+
+    contentArea.appendChild(card);
+  });
+}
+
+function render() {
+  const contentArea = document.getElementById('contentArea');
+  const filterBar = document.getElementById('machineFilterBar');
+  const searchStatus = document.getElementById('searchStatus');
+  const tocDrawer = document.getElementById('tocDrawer');
+
+  contentArea.innerHTML = '';
+  tocDrawer.innerHTML = '<div style="font-weight:700;margin-bottom:8px;font-size:13px;">Оглавление раздела</div>';
+
+  if (activeTab === 'errors') {
+    filterBar.style.display = 'none';
+    renderErrorsTab(contentArea, tocDrawer, searchStatus);
+    return;
+  }
+
+  // Фильтр машин и модулей
+  if (activeTab === 'machines' && !searchQuery) {
+    filterBar.style.display = 'flex';
+    const names = ['ALL', 'ISP', 'HQ-RTR', 'BR-RTR', 'BR-FW', 'BR-SRV', 'HQ-SRV', 'HQ-CLI'];
+    const machineRowHtml = '<div class="filter-row">' +
+      '<span class="filter-row-label">Узел:</span>' +
+      names.map(name => {
+        const label = name === 'ALL' ? 'Все машины (7)' : name;
+        const cls = activeMachineFilter === name ? 'filter-chip active' : 'filter-chip';
+        return '<button class="' + cls + '" onclick="setMachineFilter(\'' + name + '\')">' + label + '</button>';
+      }).join('') +
+    '</div>';
+
+    const modOptions = [
+      { id: 'ALL', label: 'Общий (Модуль 1 + 2)' },
+      { id: 'mod1', label: 'Только Модуль 1' },
+      { id: 'mod2', label: 'Только Модуль 2' }
+    ];
+    const modRowHtml = '<div class="filter-row">' +
+      '<span class="filter-row-label">Модуль:</span>' +
+      modOptions.map(opt => {
+        const cls = activeModuleFilter === opt.id ? 'filter-chip active' : 'filter-chip';
+        return '<button class="' + cls + '" onclick="setModuleFilter(\'' + opt.id + '\')">' + opt.label + '</button>';
+      }).join('') +
+    '</div>';
+
+    filterBar.innerHTML = machineRowHtml + modRowHtml;
+  } else {
+    filterBar.style.display = 'none';
+  }
+
+  let itemsToRender = [];
+  if (searchQuery) {
+    [...DATA.mod1, ...DATA.mod2].forEach(item => {
+      const matchedBlocks = item.blocks.filter(b =>
+        b.device.toLowerCase().includes(searchQuery) ||
+        b.code.toLowerCase().includes(searchQuery) ||
+        item.title.toLowerCase().includes(searchQuery)
+      );
+      if (matchedBlocks.length > 0) {
+        itemsToRender.push({ ...item, blocks: matchedBlocks });
+      }
+    });
+    searchStatus.style.display = 'block';
+    searchStatus.textContent = 'Найдено разделов по запросу «' + searchQuery + '»: ' + itemsToRender.length;
+  } else {
+    searchStatus.style.display = 'none';
+    if (activeTab === 'machines') {
+      itemsToRender = DATA.machines
+        .filter(m => activeMachineFilter === 'ALL' || m.machine === activeMachineFilter)
+        .map(m => {
+          const filteredBlocks = m.blocks.filter(b => {
+            if (activeModuleFilter === 'ALL') return true;
+            if (activeModuleFilter === 'mod1') return b.device.includes('Модуль 1');
+            if (activeModuleFilter === 'mod2') return b.device.includes('Модуль 2');
+            return true;
+          });
+          return {
+            id: m.id,
+            title: m.machine + ' — ' + m.role,
+            badge: m.os,
+            blocks: filteredBlocks
+          };
+        })
+        .filter(m => m.blocks.length > 0);
+    } else {
+      itemsToRender = DATA[activeTab];
+    }
+  }
+
+  itemsToRender.forEach(item => {
+    const tocLink = document.createElement('a');
+    tocLink.className = 'toc-item';
+    tocLink.href = '#' + item.id;
+    tocLink.textContent = item.title;
+    tocLink.onclick = () => tocDrawer.classList.remove('open');
+    tocDrawer.appendChild(tocLink);
+
+    const card = document.createElement('section');
+    card.className = 'task-card';
+    card.id = item.id;
+
+    let html = '<div class="task-header">' +
+      '<div class="task-title">' + highlightQuery(escapeHtml(item.title), searchQuery) + '</div>' +
+      '<span class="task-badge">' + escapeHtml(item.badge) + '</span>' +
+    '</div>';
+
+    item.blocks.forEach((blk, idx) => {
+      const osClass = blk.os.includes('Astra') ? 'os-astra' : 'os-alt';
+      const blockId = item.id + '-b-' + idx;
+
+      html += '<div class="device-block">' +
+        '<div class="device-bar">' +
+          '<div class="device-info">' +
+            '<span class="device-name">' + highlightQuery(escapeHtml(blk.device), searchQuery) + '</span>' +
+            '<span class="os-tag ' + osClass + '">' + escapeHtml(blk.os) + '</span>' +
+          '</div>' +
+          '<button class="copy-btn" onclick="copyCode(\'' + blockId + '\', this)">Копировать</button>' +
+        '</div>' +
+        '<pre class="code-box" id="' + blockId + '">' + formatCodeHtml(blk.code, searchQuery, blk.tips) + '</pre>' +
+        (blk.note ? '<div class="note-box">💡 ' + escapeHtml(blk.note) + '</div>' : '') +
+      '</div>';
+    });
+
+    if (item.table) {
+      html += '<div class="ip-table-wrap"><table class="ip-table"><thead><tr>' +
+        item.table[0].map(h => '<th>' + escapeHtml(h) + '</th>').join('') +
+        '</tr></thead><tbody>' +
+        item.table.slice(1).map(row =>
+          '<tr>' + row.map(cell => '<td>' + highlightQuery(escapeHtml(cell), searchQuery) + '</td>').join('') + '</tr>'
+        ).join('') +
+        '</tbody></table></div>';
+    }
+
+    card.innerHTML = html;
+    contentArea.appendChild(card);
+  });
+}
+
+function setMachineFilter(name) {
+  activeMachineFilter = name;
+  render();
+}
+
+function setModuleFilter(mod) {
+  activeModuleFilter = mod;
+  render();
+}
+
+function copyCode(elementId, btn) {
+  const el = document.getElementById(elementId);
+  // Убираем текст бейджа "⚡ если ошибка" при копировании
+  const clone = el.cloneNode(true);
+  clone.querySelectorAll('.err-hint-badge').forEach(b => b.remove());
+  const text = clone.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = '✓ Скопировано';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeTab = btn.dataset.tab;
+    searchQuery = '';
+    document.getElementById('searchInput').value = '';
+    document.getElementById('clearSearch').style.display = 'none';
+    render();
+  });
+});
+
+const searchInput = document.getElementById('searchInput');
+const clearBtn = document.getElementById('clearSearch');
+
+searchInput.addEventListener('input', (e) => {
+  searchQuery = e.target.value.trim().toLowerCase();
+  clearBtn.style.display = searchQuery ? 'block' : 'none';
+  render();
+});
+
+clearBtn.addEventListener('click', () => {
+  searchQuery = '';
+  searchInput.value = '';
+  clearBtn.style.display = 'none';
+  render();
+});
+
+document.getElementById('themeToggle').addEventListener('click', (e) => {
+  document.body.classList.toggle('light-theme');
+  const isLight = document.body.classList.contains('light-theme');
+  e.target.textContent = isLight ? '🌙 Тёмная тема' : '☀️ Светлая тема';
+});
+
+document.getElementById('tocToggleBtn').addEventListener('click', () => {
+  document.getElementById('tocDrawer').classList.toggle('open');
+});
+
+document.getElementById('scrollTopBtn').addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+render();
+</script>
+</body>
+</html>
